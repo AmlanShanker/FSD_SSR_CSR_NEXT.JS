@@ -13,7 +13,7 @@ app.use(express.json());
 mongoose
   .connect(process.env.MONGO_URI)
   .then(() => console.log("MongoDB Connected"))
-  .catch((error) => console.log("MongoDB Error:", error));
+  .catch((error) => console.error("MongoDB Error:", error));
 
 app.use("/movies", movieRoutes);
 
@@ -21,6 +21,4 @@ app.get("/", (req, res) => {
   res.send("Movie Ticket Booking API is running");
 });
 
-app.listen(5000, () => {
-  console.log("Server running on port 5000");
-});
+module.exports = app;
